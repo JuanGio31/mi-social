@@ -1,0 +1,95 @@
+#Requerimientos.
+- Tener instalado pyhton.
+- Tener instalado pip.
+- Tener instalado virtualenv.
+
+
+#Crear un entorno virtual (espacio para instalar paquetes)
+    - Instalacion de virtualenv:
+        Ubuntu:
+            sudo apt install pyhton3-venv
+        Otros:
+            pip install virtualenv
+    
+    - Comando para crear entorno virtual:        
+        python3 -m venv venv
+
+    - Activar entorno virtual:
+        source venv/bin/activate
+
+    - Desactivar entorno virtual:
+        deactivate
+
+#Instalacion usados en el proyecto:
+    - Django:
+        Comando para instalar Django:
+            pip install django
+
+    - Django Rest Framework:
+        Comando para instalar Django Rest Framework:
+            pip install djangorestframework
+
+    - Django Cors
+        Comando para instalar Django Cors(comunicacion entre front y back):
+            pip install django-cors-headers
+        
+    - Documentacion de la API con Django Rest Framework:
+        Comandos:
+            pip install djangorestframework drf-spectacular
+
+
+
+    
+    - Conector de base de datos:
+        Comando para instalar conector de base de datos:
+            Ubuntu:
+                - sudo apt-get install python3-dev default-libmysqlclient-dev build-essential pkg-config
+                - pip install mysqlclient
+            Otros:
+                - pip install mysqlclient
+
+
+
+
+#Comandos usados en el proyecto:
+    - Comando para iniciar el proyecto:
+        django-admin startproject 'nombre_proyecto'
+                                    django_api        
+
+    - Comando para iniciar la aplicacion:
+        python manage.py startapp 'nombre_app'
+                                    social
+
+    - Comando para iniciar el servidor:
+        python manage.py runserver
+
+    - Comando para crear superusuario:
+        python manage.py createsuperuser
+
+    ///- Comando para crear migraciones:
+        python manage.py makemigrations
+
+    - Comando para aplicar migraciones(creacion de tablas que necesita el proyecto):
+        python manage.py migrate
+
+
+#Configuraciones usadas en el proyecto:
+    - Archivos de configuracion:
+        - settings.py
+            * INSALLED_APPS...
+                'social',
+                'rest_framework',
+
+            * MIDDLEWARE...
+                ...
+                'corsheaders.middleware.CorsMiddleware',
+                'django.middleware.common.CommonMiddleware',
+                ...
+            
+            //indica el origen permitido, para poder hacer peticiones desde el front
+            * CORS_ALLOWED_ORIGINS = [
+                "https://example.com",
+                "https://sub.example.com",
+                "http://localhost:8080",
+                "http://127.0.0.1:9000",
+                ]
